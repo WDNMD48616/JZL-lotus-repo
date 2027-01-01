@@ -1,0 +1,175 @@
+{
+  "note": "inflated-sample follow-up of small-sample cube-sum outliers",
+  "sweep_20_bases": {
+    "r2_x0_bits0_7": {
+      "bases": 20,
+      "mean_balanced": 251.25,
+      "stdev": 10.07,
+      "min": 232,
+      "max": 274,
+      "z_vs_256": -1.88
+    },
+    "r2_x4_bits0_7": {
+      "bases": 20,
+      "mean_balanced": 257.2,
+      "stdev": 11.96,
+      "min": 241,
+      "max": 284,
+      "z_vs_256": 0.47
+    },
+    "r3_x0_bits0_7": {
+      "bases": 20,
+      "mean_balanced": 257.1,
+      "stdev": 12.29,
+      "min": 231,
+      "max": 279,
+      "z_vs_256": 0.43
+    },
+    "r3_x4_bits0_7": {
+      "bases": 20,
+      "mean_balanced": 253.15,
+      "stdev": 10.19,
+      "min": 223,
+      "max": 269,
+      "z_vs_256": -1.13
+    },
+    "r4_x0_bits0_7": {
+      "bases": 20,
+      "mean_balanced": 256,
+      "stdev": 13.22,
+      "min": 232,
+      "max": 292,
+      "z_vs_256": 0.0
+    },
+    "r4_x4_bits0_7": {
+      "bases": 20,
+      "mean_balanced": 254.95,
+      "stdev": 11.53,
+      "min": 232,
+      "max": 275,
+      "z_vs_256": -0.42
+    },
+    "r5_x0_bits0_7": {
+      "bases": 20,
+      "mean_balanced": 257.65,
+      "stdev": 10.73,
+      "min": 228,
+      "max": 278,
+      "z_vs_256": 0.65
+    },
+    "r5_x4_bits0_7": {
+      "bases": 20,
+      "mean_balanced": 254,
+      "stdev": 13.16,
+      "min": 227,
+      "max": 277,
+      "z_vs_256": -0.79
+    },
+    "r6_x0_bits0_7": {
+      "bases": 20,
+      "mean_balanced": 253.65,
+      "stdev": 11.16,
+      "min": 227,
+      "max": 269,
+      "z_vs_256": -0.93
+    },
+    "r6_x4_bits0_7": {
+      "bases": 20,
+      "mean_balanced": 252.35,
+      "stdev": 14.7,
+      "min": 229,
+      "max": 282,
+      "z_vs_256": -1.44
+    },
+    "r8_x0_bits0_7": {
+      "bases": 20,
+      "mean_balanced": 253.95,
+      "stdev": 12.13,
+      "min": 228,
+      "max": 273,
+      "z_vs_256": -0.81
+    },
+    "r8_x4_bits0_7": {
+      "bases": 20,
+      "mean_balanced": 260.05,
+      "stdev": 13.26,
+      "min": 235,
+      "max": 286,
+      "z_vs_256": 1.6
+    },
+    "r12_x0_bits0_7": {
+      "bases": 20,
+      "mean_balanced": 254,
+      "stdev": 12.98,
+      "min": 214,
+      "max": 270,
+      "z_vs_256": -0.79
+    },
+    "r12_x4_bits0_7": {
+      "bases": 20,
+      "mean_balanced": 263.2,
+      "stdev": 11.93,
+      "min": 238,
+      "max": 286,
+      "z_vs_256": 2.85
+    },
+    "r16_x0_bits0_7": {
+      "bases": 20,
+      "mean_balanced": 252.2,
+      "stdev": 8.69,
+      "min": 236,
+      "max": 265,
+      "z_vs_256": -1.5
+    },
+    "r16_x4_bits0_7": {
+      "bases": 20,
+      "mean_balanced": 254.8,
+      "stdev": 10.12,
+      "min": 237,
+      "max": 275,
+      "z_vs_256": -0.47
+    },
+    "r60_x0_bits0_7": {
+      "bases": 20,
+      "mean_balanced": 259.85,
+      "stdev": 10.32,
+      "min": 236,
+      "max": 285,
+      "z_vs_256": 1.52
+    },
+    "r60_x4_bits0_7": {
+      "bases": 20,
+      "mean_balanced": 255.35,
+      "stdev": 11.98,
+      "min": 237,
+      "max": 280,
+      "z_vs_256": -0.26
+    }
+  },
+  "recheck_100_bases": {
+    "r12_x4_bits0_7": {
+      "bases": 100,
+      "mean_balanced": 256.42,
+      "stdev": 10.7,
+      "min": 234,
+      "max": 280,
+      "z_vs_256": 0.37
+    },
+    "r60_x0_bits0_7": {
+      "bases": 100,
+      "mean_balanced": 256.13,
+      "stdev": 10.9,
+      "min": 231,
+      "max": 291,
+      "z_vs_256": 0.11
+    },
+    "r60_x4_bits0_7": {
+      "bases": 100,
+      "mean_balanced": 256.29,
+      "stdev": 12.01,
+      "min": 220,
+      "max": 290,
+      "z_vs_256": 0.26
+    }
+  }
+}

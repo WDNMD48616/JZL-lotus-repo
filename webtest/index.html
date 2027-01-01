@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>烛 × 甲子莲 · 本地密码测试台</title>
+<style>
+  :root {
+    --ink: #1c2421; --muted: #5d6b65; --paper: #f6f2e9; --card: #fffdf8;
+    --line: #d9d1c1; --accent: #9a3412; --accent-2: #0f5c55; --bad: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(circle at 15% 0%, #efe7d5 0, var(--paper) 45%); color: var(--ink);
+         font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; line-height: 1.55; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 28px 18px 48px; }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 16px; margin-bottom: 6px; }
+  h1 { font-size: clamp(24px, 3.6vw, 34px); margin: 0; letter-spacing: 1px; font-weight: 700; }
+  h1 .dot { color: var(--accent); }
+  .tag { font-size: 12px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: #fff8; }
+  .lead { color: var(--muted); margin: 6px 0 16px; font-size: 14.5px; }
+  .warn { border-left: 4px solid var(--accent); background: #fff1e8; padding: 10px 14px; border-radius: 6px; font-size: 13.5px; margin-bottom: 18px; }
+  .grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 18px; align-items: start; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 16px;
+          box-shadow: 0 8px 28px rgba(60, 45, 20, .06); }
+  .card h2 { font-size: 15px; margin: 0 0 12px; letter-spacing: .5px; color: var(--accent-2); }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+  input, select, textarea { width: 100%; font: 13.5px/1.45 ui-monospace, "SFMono-Regular", Consolas, "Cascadia Mono", monospace;
+          padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fffefb; color: var(--ink); outline: none; }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent-2); box-shadow: 0 0 0 3px rgba(15, 92, 85, .12); }
+  textarea { resize: vertical; min-height: 74px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  button { font: inherit; font-size: 13.5px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line);
+           background: #fff; color: var(--ink); cursor: pointer; }
+  button:hover { border-color: var(--accent-2); }
+  button.primary { background: var(--accent-2); border-color: var(--accent-2); color: #fff; padding: 8px 22px; }
+  button.primary:hover { filter: brightness(1.08); }
+  button:disabled { opacity: .55; cursor: progress; }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .presets button { font-size: 12.5px; padding: 6px 10px; color: var(--accent); border-color: #e3c9b8; background: #fff8f2; }
+  .status { font-size: 13px; margin: 0 0 8px; color: var(--muted); min-height: 20px; }
+  .status.ok { color: var(--accent-2); }
+  .status.err { color: var(--bad); }
+  #out { min-height: 220px; word-break: break-all; background: #fbf8f1; }
+  .kat { font-size: 12px; color: var(--muted); margin-top: 15px; background: #f8f4ea; border: 1px dashed var(--line); border-radius: 10px; padding: 10px 12px; }
+  .kat code { font-family: ui-monospace, Consolas, monospace; word-break: break-all; color: #3b4a44; }
+  footer { color: var(--muted); font-size: 12.5px; margin-top: 22px; }
+  .pill { display: inline-block; font-size: 11.5px; padding: 1px 7px; border-radius: 999px; background: #e8f3ef; color: var(--accent-2); margin-left: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>烛 <span class="dot">×</span> 甲子莲 <span class="dot">·</span> 密码测试台</h1>
+    <span class="tag">本地运行 · 仅监听 127.0.0.1</span>
+  </header>
+  <p class="lead">ZHU-512（16 轮 ARX-Feistel 海绵）与甲子莲 JZL-512（60 轮天干地支 × 莲花八瓣海绵）的本地网页测试界面。输入输出一律为十六进制。</p>
+  <div class="warn">这两个算法是自研研究型设计，<b>没有经过独立密码分析</b>，请勿用于保护真实数据。此页面只做本地演示与向量核对，不联网、不保存你的输入。</div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>输入</h2>
+      <div class="row">
+        <div>
+          <label for="alg">算法</label>
+          <select id="alg">
+            <option value="zhu">ZHU-512（烛）</option>
+            <option value="jzl">JZL-512（甲子莲）</option>
+          </select>
+        </div>
+        <div>
+          <label for="op">操作</label>
+          <select id="op">
+            <option value="aead-enc">AEAD 加密 → ct‖tag</option>
+            <option value="aead-dec">AEAD 解密（ct‖tag）</option>
+            <option value="hash">哈希（32 字节）</option>
+            <option value="xof">XOF（任意长度）</option>
+            <option value="perm">置换 P（64 字节状态）</option>
+            <option value="perm-inv">逆置换 P⁻¹（64 字节状态）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row aead-only">
+        <div>
+          <label for="key">密钥 key（32 字节 hex）</label>
+          <input id="key" spellcheck="false" value="000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f">
+        </div>
+        <div>
+          <label for="nonce">nonce（16 字节 hex，同 key 下不可复用）</label>
+          <input id="nonce" spellcheck="false" value="000102030405060708090a0b0c0d0e0f">
+        </div>
+      </div>
+      <div class="aead-only">
+        <label for="ad">关联数据 AD（hex，可为空）</label>
+        <input id="ad" spellcheck="false" value="5a48552d353132206173736f6369617465642064617461">
+      </div>
+
+      <label for="data" id="data-label">数据 / 明文（hex）</label>
+      <textarea id="data" spellcheck="false">48656c6c6f2c205a48552d35313221</textarea>
+      <div class="hint" id="data-hint">示例是 ASCII "Hello, ZHU-512!"。解密时这里填“密文‖标签”。空串可直接留空。</div>
+
+      <div class="xof-only">
+        <label for="outlen">XOF 输出字节数（1–131072）</label>
+        <input id="outlen" type="number" min="0" max="131072" value="64">
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="run">运行</button>
+        <button id="rand">随机 key + nonce</button>
+        <button id="clear">清空输出</button>
+      </div>
+      <div class="presets">
+        <button id="presetZhu">KAT：ZHU 空消息</button>
+        <button id="presetJzl">KAT：JZL 空消息</button>
+        <button id="demoDec">演示：加密后解密</button>
+      </div>
+      <div class="kat">
+        <b>空消息 KAT（key=0³², nonce=0¹⁶, AD=ε, 明文=ε → ct‖tag）：</b><br>
+        ZHU-512：<code>4fc708c388bd39d5ce33bc276536ada9</code><br>
+        JZL-512：<code>7e7dc20db814a6e3ef1c240623197a1c</code>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>输出</h2>
+      <div class="status" id="status">等待运行。</div>
+      <textarea id="out" readonly spellcheck="false" placeholder="结果会显示在这里（hex）"></textarea>
+      <div class="hint" id="extra"></div>
+      <div class="kat" style="margin-top:16px">
+        <b>说明</b><br>
+        • 所有输入都被当作十六进制解析；允许空格与换行，空串表示空字节串。<br>
+        • AEAD 加密输出 <code>ct‖tag</code>（tag 16 字节）；解密时原样填入。<br>
+        • 置换/逆置换要求恰好 64 字节（128 个 hex 字符）。<br>
+        • 失败会显示错误原因（例如“认证标签校验失败”）。
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    测试台只调用本机 <code>webtest/server.py</code>，绑定 127.0.0.1；不会上传、落盘或记录输入。算法边界见 <code>zhu-512/SPEC.md</code> 与 <code>jiazi-lotus/SPEC.md</code>。
+  </footer>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const statusEl = $('#status'), outEl = $('#out'), extraEl = $('#extra');
+
+function syncForm() {
+  const op = $('#op').value;
+  const isAead = op === 'aead-enc' || op === 'aead-dec';
+  document.querySelectorAll('.aead-only').forEach(el => el.style.display = isAead ? '' : 'none');
+  document.querySelectorAll('.xof-only').forEach(el => el.style.display = op === 'xof' ? '' : 'none');
+  const label = $('#data-label'), hint = $('#data-hint');
+  if (op === 'aead-dec') { label.textContent = '密文 ‖ 标签（hex）'; hint.textContent = '把加密得到的完整输出原样粘进来（ct‖tag，tag 为末尾 16 字节）。'; }
+  else if (op === 'perm' || op === 'perm-inv') { label.textContent = '状态（恰好 64 字节 hex）'; hint.textContent = '需要 128 个十六进制字符（64 字节）。'; }
+  else if (op === 'hash' || op === 'xof') { label.textContent = '消息（hex）'; hint.textContent = '空串可直接留空。'; }
+  else { label.textContent = '明文（hex）'; hint.textContent = '示例是 ASCII "Hello, ZHU-512!"。空串可直接留空。'; }
+}
+
+function setStatus(text, cls) { statusEl.textContent = text; statusEl.className = 'status ' + (cls || ''); }
+
+async function run() {
+  const btn = $('#run'); btn.disabled = true; setStatus('运行中…', '');
+  const body = {
+    alg: $('#alg').value, op: $('#op').value,
+    key: $('#key').value, nonce: $('#nonce').value, ad: $('#ad').value,
+    data: $('#data').value, outlen: Number($('#outlen').value)
+  };
+  try {
+    const res = await fetch('/api/run', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body) });
+    const j = await res.json();
+    if (j.ok) {
+      outEl.value = j.result;
+      setStatus('OK · 输出 ' + (j.result.length / 2) + ' 字节', 'ok');
+      extraEl.textContent = '';
+    } else {
+      outEl.value = '';
+      setStatus('错误：' + j.error, 'err');
+    }
+  } catch (e) {
+    setStatus('请求失败：' + e, 'err');
+  } finally { btn.disabled = false; }
+}
+
+function randomHex(bytes) {
+  const b = new Uint8Array(bytes); crypto.getRandomValues(b);
+  return Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
+}
+
+function setAeadEmpty(alg, key) {
+  $('#alg').value = alg; $('#op').value = 'aead-enc';
+  $('#key').value = key; $('#nonce').value = '00'.repeat(16);
+  $('#ad').value = ''; $('#data').value = '';
+  syncForm(); run();
+}
+
+$('#run').addEventListener('click', run);
+$('#op').addEventListener('change', syncForm);
+$('#rand').addEventListener('click', () => { $('#key').value = randomHex(32); $('#nonce').value = randomHex(16); });
+$('#clear').addEventListener('click', () => { outEl.value = ''; extraEl.textContent = ''; setStatus('已清空。', ''); });
+$('#presetZhu').addEventListener('click', () => setAeadEmpty('zhu', '00'.repeat(32)));
+$('#presetJzl').addEventListener('click', () => setAeadEmpty('jzl', '00'.repeat(32)));
+$('#demoDec').addEventListener('click', async () => {
+  // 加密当前明文，成功后切到解密并回填密文，再运行一次验证往返
+  const auth = $('#op').value === 'aead-enc' ? null : (() => { $('#op').value = 'aead-enc'; syncForm(); return null; })();
+  await run();
+  if (statusEl.classList.contains('ok') && outEl.value) {
+    const ct = outEl.value;
+    $('#op').value = 'aead-dec'; syncForm(); $('#data').value = ct;
+    await run();
+    extraEl.textContent = '上面是解密恢复的明文（应与刚才的明文相同）。';
+  }
+});
+syncForm();
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+{
+  "permutation_state_00_to_3f": {
+    "samples": 512,
+    "output_bits": 512,
+    "hamming_distance": {
+      "mean": 255.966796875,
+      "stdev": 11.51972116318317,
+      "min": 217,
+      "max": 291
+    },
+    "per_output_bit_dependencies": {
+      "mean": 255.966796875,
+      "min": 222,
+      "max": 284
+    }
+  },
+  "hash_msg_64B_00_to_3f": {
+    "samples": 512,
+    "output_bits": 256,
+    "hamming_distance": {
+      "mean": 128.126953125,
+      "stdev": 8.349161172180876,
+      "min": 104,
+      "max": 152
+    }
+  },
+  "aead_tag": {
+    "plaintext": {
+      "samples": 256,
+      "output_bits": 128,
+      "hamming_distance": {
+        "mean": 63.58984375,
+        "stdev": 5.5056553288946395,
+        "min": 45,
+        "max": 77
+      }
+    },
+    "associated_data": {
+      "samples": 184,
+      "output_bits": 128,
+      "hamming_distance": {
+        "mean": 64.70108695652173,
+        "stdev": 5.227726968129469,
+        "min": 51,
+        "max": 79
+      }
+    },
+    "nonce": {
+      "samples": 128,
+      "output_bits": 128,
+      "hamming_distance": {
+        "mean": 64.2734375,
+        "stdev": 5.547683699851114,
+        "min": 50,
+        "max": 77
+      }
+    },
+    "key": {
+      "samples": 256,
+      "output_bits": 128,
+      "hamming_distance": {
+        "mean": 63.84765625,
+        "stdev": 5.064836881068919,
+        "min": 47,
+        "max": 81
+      }
+    }
+  }
+}
